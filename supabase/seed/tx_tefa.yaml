@@ -1,0 +1,110 @@
+id: tx-tefa
+state: TX
+name: Texas Education Freedom Accounts (TEFA)
+portal_name: ClassWallet
+portal_url: https://www.classwallet.com
+is_active: true
+launched_at: "2025-09-01"
+
+requirements:
+  - slug: tx-tefa-business-registration
+    name: Texas Business Registration
+    description: >
+      Must be registered as a legal business entity with the Texas Secretary of State
+      or be a licensed professional operating as a sole proprietor in Texas.
+    type: registration
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 10
+
+  - slug: tx-tefa-tea-vendor-application
+    name: TEA Vendor Application & Approval
+    description: >
+      Complete the Texas Education Agency (TEA) vendor enrollment process through
+      ClassWallet. Must receive written approval before accepting TEFA funds.
+      Annual renewal required.
+    type: document
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 365
+    sort_order: 20
+
+  - slug: tx-tefa-background-check
+    name: Criminal Background Check (All Staff)
+    description: >
+      All employees and contractors with direct student contact must pass a
+      Texas DPS criminal history check. Sex offender registry check required.
+      Vendors must maintain records for TEA audit.
+    type: background_check
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 1095
+    sort_order: 30
+    metadata:
+      renewal_years: 3
+
+  - slug: tx-tefa-liability-insurance
+    name: General Liability Insurance
+    description: >
+      Minimum $1,000,000 per occurrence general liability insurance. Certificate
+      of Insurance required on file with TEA/ClassWallet.
+    type: insurance
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 365
+    sort_order: 40
+
+  - slug: tx-tefa-physical-address
+    name: Physical Address in Texas (Schools/Facilities)
+    description: >
+      Schools and learning centers must operate from a physical address in Texas.
+      Online-only schools may have different requirements — verify with TEA.
+      P.O. boxes not accepted as primary address.
+    type: attestation
+    applies_to: location
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 50
+    metadata:
+      vendor_types_required: ["micro_school", "private_school"]
+
+  - slug: tx-tefa-norm-referenced-test
+    name: Norm-Referenced Assessment (Grades 3–12)
+    description: >
+      Students in grades 3–12 must be administered an annual nationally
+      norm-referenced standardized test (e.g., Iowa Assessments, Stanford,
+      ITBS, or equivalent). Vendors facilitating instruction must ensure
+      families are informed of this requirement and assist with compliance.
+    type: test
+    applies_to: student
+    is_blocking: true
+    renewal_period_days: 365
+    sort_order: 60
+    metadata:
+      grade_min: 3
+      grade_max: 12
+
+  - slug: tx-tefa-teacher-qualifications
+    name: Instructor Qualifications
+    description: >
+      Lead instructors must hold a bachelor's degree or a valid Texas teaching
+      certificate, OR demonstrate 5+ years of documented teaching experience.
+      Tutors providing core academic subjects must document qualifications.
+    type: document
+    applies_to: program
+    is_blocking: false
+    renewal_period_days: null
+    sort_order: 70
+
+  - slug: tx-tefa-no-discrimination
+    name: Non-Discrimination Policy
+    description: >
+      Vendors must have a written non-discrimination policy and may not discriminate
+      in admissions or services on the basis of race, color, national origin, or
+      disability (as required for federal fund recipients).
+    type: attestation
+    applies_to: organization
+    is_blocking: false
+    renewal_period_days: null
+    sort_order: 80

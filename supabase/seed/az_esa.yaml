@@ -1,0 +1,104 @@
+id: az-esa
+state: AZ
+name: Arizona Empowerment Scholarship Account
+portal_name: ClassWallet
+portal_url: https://www.classwallet.com
+is_active: true
+launched_at: "2022-07-09"
+
+requirements:
+  - slug: az-esa-business-registration
+    name: Arizona Business Registration
+    description: >
+      Must be a legally registered business entity in Arizona (LLC, corporation, sole
+      proprietorship, or non-profit). Registration with the Arizona Corporation Commission
+      or Secretary of State required.
+    type: registration
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 10
+
+  - slug: az-esa-vendor-application
+    name: ADE Vendor Application & Agreement
+    description: >
+      Submit and receive approval of the vendor application from the Arizona Department
+      of Education (ADE). Must sign the vendor agreement before accepting ESA funds.
+      Reapplication required each fiscal year.
+    type: document
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 365
+    sort_order: 20
+
+  - slug: az-esa-background-check
+    name: Fingerprint Background Checks (All Staff)
+    description: >
+      All employees and contractors who have direct contact with students must complete
+      an Arizona DPS Level 1 fingerprint clearance card. Cards expire every 6 years.
+    type: background_check
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 2190
+    sort_order: 30
+    metadata:
+      renewal_years: 6
+
+  - slug: az-esa-liability-insurance
+    name: General Liability Insurance
+    description: >
+      Minimum $1,000,000 per occurrence general liability insurance policy. Certificate
+      of Insurance (COI) naming ADE as additional insured must be on file.
+    type: insurance
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: 365
+    sort_order: 40
+
+  - slug: az-esa-no-fraud-attestation
+    name: No Fraud or Abuse Attestation
+    description: >
+      Signed attestation that the vendor has not been convicted of, or entered a plea of
+      guilty or no contest to, a felony offense. Attestation on the vendor application.
+    type: attestation
+    applies_to: organization
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 50
+
+  - slug: az-esa-physical-location
+    name: Physical Location in Arizona
+    description: >
+      Service must be delivered from or at a physical address in Arizona. P.O. boxes
+      not accepted.
+    type: attestation
+    applies_to: location
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 60
+
+  - slug: az-esa-approved-curriculum
+    name: ADE-Approved Curriculum (for curriculum vendors)
+    description: >
+      Curriculum products and materials must be pre-approved by ADE before they can
+      be reimbursed. Submit curriculum for approval via the ADE vendor portal.
+    type: document
+    applies_to: program
+    is_blocking: true
+    renewal_period_days: null
+    sort_order: 70
+    metadata:
+      vendor_types_required: ["curriculum"]
+
+  - slug: az-esa-tutor-qualifications
+    name: Tutor / Instructor Qualifications
+    description: >
+      Tutors must hold at minimum a bachelor's degree OR demonstrate 3+ years of
+      documented teaching experience in the subject area.
+    type: document
+    applies_to: program
+    is_blocking: false
+    renewal_period_days: null
+    sort_order: 80
+    metadata:
+      vendor_types_required: ["tutor"]
