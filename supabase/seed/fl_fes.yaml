@@ -1,0 +1,195 @@
+# Florida has two ESA-style scholarships both administered by Step Up For Students.
+# They share many requirements but have key differences — modeled as two separate programs.
+
+programs:
+  - id: fl-fes-eo
+    state: FL
+    name: Florida Family Empowerment Scholarship – Educational Options (FES-EO)
+    portal_name: Odyssey (Step Up For Students)
+    portal_url: https://www.stepupforstudents.org
+    is_active: true
+    launched_at: "2019-07-01"
+
+    requirements:
+      - slug: fl-fes-eo-business-registration
+        name: Florida Business Registration
+        description: >
+          Must be registered as a legal business entity in Florida. Non-profits, LLCs,
+          and corporations accepted. Check Florida Division of Corporations (sunbiz.org).
+        type: registration
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: null
+        sort_order: 10
+
+      - slug: fl-fes-eo-step-up-application
+        name: Step Up For Students Vendor Application
+        description: >
+          Complete and receive approval from Step Up For Students to become an
+          Eligible Scholarship Contribution Organization (ESCO) vendor. Application
+          reviewed annually.
+        type: document
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 365
+        sort_order: 20
+
+      - slug: fl-fes-eo-background-check
+        name: Level 2 Background Screening (All Staff)
+        description: >
+          All owners, administrators, and employees with student contact must pass
+          a Level 2 FDLE background screening (fingerprint-based). Required under
+          Florida Statute 1002.421.
+        type: background_check
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 1825
+        sort_order: 30
+        metadata:
+          statute: "F.S. 1002.421"
+          renewal_years: 5
+
+      - slug: fl-fes-eo-liability-insurance
+        name: General Liability Insurance
+        description: >
+          Minimum $300,000 per occurrence general liability policy. COI required on file
+          with Step Up For Students.
+        type: insurance
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 365
+        sort_order: 40
+
+      - slug: fl-fes-eo-180-days
+        name: 180-Day Instructional Calendar (Private Schools)
+        description: >
+          Private schools must provide a minimum of 180 days of instruction per year.
+          Calendar must be submitted and available for audit.
+        type: document
+        applies_to: program
+        is_blocking: true
+        renewal_period_days: 365
+        sort_order: 50
+        metadata:
+          vendor_types_required: ["micro_school", "private_school"]
+
+      - slug: fl-fes-eo-teacher-credentials
+        name: Teacher / Instructor Credentials
+        description: >
+          Instructors must hold a valid Florida teaching certificate OR a bachelor's
+          degree in the subject area OR 3 years of documented teaching experience.
+          For tutors, credentials must be on file.
+        type: document
+        applies_to: program
+        is_blocking: true
+        renewal_period_days: null
+        sort_order: 60
+
+      - slug: fl-fes-eo-annual-progress
+        name: Annual Progress Report (Students in Grades 3–10)
+        description: >
+          Students in grades 3–10 must be administered a nationally norm-referenced
+          assessment annually. Results reported to Step Up For Students. Vendor must
+          facilitate test administration.
+        type: test
+        applies_to: student
+        is_blocking: false
+        renewal_period_days: 365
+        sort_order: 70
+        metadata:
+          grade_min: 3
+          grade_max: 10
+
+  - id: fl-fes-ua
+    state: FL
+    name: Florida Family Empowerment Scholarship – Unique Abilities (FES-UA)
+    portal_name: Odyssey (Step Up For Students)
+    portal_url: https://www.stepupforstudents.org
+    is_active: true
+    launched_at: "2014-07-01"
+
+    requirements:
+      - slug: fl-fes-ua-business-registration
+        name: Florida Business Registration
+        description: >
+          Must be registered as a legal business entity in Florida.
+        type: registration
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: null
+        sort_order: 10
+
+      - slug: fl-fes-ua-step-up-application
+        name: Step Up For Students Vendor Application (FES-UA)
+        description: >
+          Separate vendor approval for FES-UA services. Vendors providing therapeutic,
+          behavioral, or specialized educational services must document provider
+          licensure and credentials.
+        type: document
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 365
+        sort_order: 20
+
+      - slug: fl-fes-ua-background-check
+        name: Level 2 Background Screening (All Staff)
+        description: >
+          All staff with student contact require Level 2 FDLE fingerprint screening.
+          Particularly important given the vulnerable population served.
+        type: background_check
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 1825
+        sort_order: 30
+        metadata:
+          statute: "F.S. 1002.421"
+          renewal_years: 5
+
+      - slug: fl-fes-ua-liability-insurance
+        name: General Liability Insurance
+        description: >
+          Minimum $300,000 per occurrence general liability. Therapy providers may
+          require additional professional liability (malpractice) coverage.
+        type: insurance
+        applies_to: organization
+        is_blocking: true
+        renewal_period_days: 365
+        sort_order: 40
+
+      - slug: fl-fes-ua-provider-licensure
+        name: Provider Licensure / Certification (Therapy Services)
+        description: >
+          Therapists (OT, PT, SLP, ABA, mental health) must hold a current, valid
+          Florida state license in their discipline. License numbers and expiration
+          dates must be on file.
+        type: document
+        applies_to: program
+        is_blocking: true
+        renewal_period_days: 730
+        sort_order: 50
+        metadata:
+          vendor_types_required: ["therapy"]
+
+      - slug: fl-fes-ua-iep-documentation
+        name: Student IEP or Eligibility Documentation
+        description: >
+          FES-UA is limited to students with disabilities. Current IEP, 504 plan,
+          or professional evaluation documenting disability must be on file for
+          each enrolled student.
+        type: document
+        applies_to: student
+        is_blocking: true
+        renewal_period_days: 1095
+        sort_order: 60
+
+      - slug: fl-fes-ua-annual-progress
+        name: Annual Progress Report (All Enrolled Students)
+        description: >
+          Annual assessment of student progress required. For academic programs,
+          a nationally norm-referenced test. For therapy services, a documented
+          progress report from the licensed provider.
+        type: test
+        applies_to: student
+        is_blocking: false
+        renewal_period_days: 365
+        sort_order: 70
